@@ -47,6 +47,7 @@ import HeaderPrintSplitButton from '../common/HeaderPrintSplitButton.jsx';
 import { isFeatureEnabled } from '../../config/labConfig.js';
 import ReportActivityLog from './ReportActivityLog.jsx';
 import PatientJourneyTimeline from './PatientJourneyTimeline.jsx';
+import CouponCodeControl from '../billing/CouponCodeControl.jsx';
 
 const formatGender = (raw) => {
   const s = String(raw || '').trim().toLowerCase();
@@ -75,6 +76,8 @@ export default function PatientProfileView({
   onEditPatient,
   onDeletePatient,
   onEditBill,
+  onDeleteBill,
+  onCouponUpdated,
   onTrackJourney,
   onOpenApproval,
 }) {
@@ -852,15 +855,29 @@ export default function PatientProfileView({
             <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
               <span>💳</span> Financial Summary
             </div>
-            {onEditBill && (
-              <button
-                type="button"
-                onClick={onEditBill}
-                className="p-1.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 rounded-lg shadow-2xs transition-all cursor-pointer active:scale-95"
-                title="Edit bill particulars and rates (BILLUPDATE)"
-              >
-                <Edit className="w-4 h-4" />
-              </button>
+            {(onEditBill || onDeleteBill) && (
+              <div className="flex items-center gap-1.5">
+                {onEditBill && (
+                  <button
+                    type="button"
+                    onClick={onEditBill}
+                    className="p-1.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 rounded-lg shadow-2xs transition-all cursor-pointer active:scale-95"
+                    title="Edit bill particulars and rates (BILLUPDATE)"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                )}
+                {onDeleteBill && (
+                  <button
+                    type="button"
+                    onClick={onDeleteBill}
+                    className="p-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-lg shadow-2xs transition-all cursor-pointer active:scale-95"
+                    title="Delete patient bill (BILLDELETE)"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
             )}
           </div>
 
@@ -917,6 +934,15 @@ export default function PatientProfileView({
               </div>
             </div>
           </div>
+
+          {/* Coupon Code Control (toggled by enableCoupon in client/lab.config.json) */}
+          {isFeatureEnabled('enableCoupon') && (
+            <CouponCodeControl
+              patientId={pid}
+              currentCoupon={patient?.coupon || patient?.Coupon || ''}
+              onUpdated={onCouponUpdated}
+            />
+          )}
         </div>
 
         {/* Tests & Deposits Tabbed Section */}

@@ -10,14 +10,16 @@ export const DEFAULT_FEATURES = {
   deletePatient: true,
   tenStageJourney: true,
   printBarcode: true,
+  showHeartbeatTimer: true,
+  enableCoupon: false,
 };
 
 const toFeatureBool = (val, fallback = true) => {
   if (val === undefined || val === null || val === '') return fallback;
   if (typeof val === 'boolean') return val;
   const s = String(val).trim().toLowerCase();
-  if (s === 'false' || s === '0' || s === 'no' || s === 'off') return false;
-  if (s === 'true' || s === '1' || s === 'yes' || s === 'on') return true;
+  if (s === 'false' || s === '0' || s === 'no' || s === 'n' || s === 'off') return false;
+  if (s === 'true' || s === '1' || s === 'yes' || s === 'y' || s === 'on') return true;
   return Boolean(val);
 };
 

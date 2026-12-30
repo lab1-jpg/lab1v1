@@ -11,6 +11,7 @@ import { useLabConfig, syncLabConfigFromServer } from './config/labConfig.js';
 import Sidebar from './components/common/Sidebar.jsx';
 import HistoryNavBar from './components/common/HistoryNavBar.jsx';
 import PatientRegistrationModal from './components/patient/PatientRegistrationModal.jsx';
+import SessionHeartbeatTimer from './components/common/SessionHeartbeatTimer.jsx';
 
 // Pages
 import LoginPage from './pages/LoginPage.jsx';
@@ -18,7 +19,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import PatientsPage from './pages/PatientsPage.jsx';
 import PatientDetailPage from './pages/PatientDetailPage.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
-import ApprovalsPage from './pages/ApprovalsPage.jsx';
+import CommissionsPage from './pages/CommissionsPage.jsx';
 import BillingPage from './pages/BillingPage.jsx';
 import MasterPage from './pages/MasterPage.jsx';
 import InvoicePrintPage from './pages/InvoicePrintPage.jsx';
@@ -56,13 +57,20 @@ const ProtectedLayout = () => {
     return <Navigate to="/login" replace />;
   }
 
+  const isResultsRoute = location.pathname.startsWith('/results');
+
   return (
     <div className="h-screen w-screen max-w-full flex bg-slate-50 text-slate-900 antialiased selection:bg-amber-300 selection:text-slate-950 overflow-hidden">
       <Sidebar onOpenNewPatient={() => setIsRegisterOpen(true)} />
-      <main className="flex-1 p-2 sm:p-3 lg:p-4 overflow-y-auto overflow-x-hidden max-w-[1440px] mx-auto w-full min-w-0">
-        <HistoryNavBar />
+      <main
+        className={`flex-1 overflow-y-auto overflow-x-hidden mx-auto w-full min-w-0 ${
+          isResultsRoute ? 'p-2 sm:p-2.5 lg:p-3 max-w-full' : 'p-2 sm:p-3 lg:p-4 max-w-[1440px]'
+        }`}
+      >
+        {!isResultsRoute && <HistoryNavBar />}
         <Outlet context={{ openNewPatient: () => setIsRegisterOpen(true) }} />
       </main>
+      <SessionHeartbeatTimer />
 
       {/* Global Patient Registration Modal */}
       <PatientRegistrationModal
@@ -108,7 +116,7 @@ export default function App() {
                     <Route path="/patients/:id/template/:reportId" element={<TemplateReportEditPage />} />
                     <Route path="/master/template/:reportId" element={<TemplateReportEditPage />} />
                     <Route path="/results" element={<ResultsPage />} />
-                    <Route path="/approvals" element={<ApprovalsPage />} />
+                    <Route path="/commissions" element={<CommissionsPage />} />
                     <Route path="/billing" element={<BillingPage />} />
                     <Route path="/master" element={<MasterPage />} />
                   </Route>

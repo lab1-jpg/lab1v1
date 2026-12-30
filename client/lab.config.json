@@ -17,13 +17,15 @@
   "betterStackUrl": "",
   "features": {
     "whatsappHub": true,
-    "machineStatusHub": true,
-    "onlineBooking": true,
-    "lisFeatures": true,
-    "patientEmr": true,
-    "activityLog": true,
-    "deletePatient": true,
-    "tenStageJourney": true,
-    "printBarcode": true
+    "machineStatusHub": false,
+    "onlineBooking": false,
+    "lisFeatures": false,
+    "patientEmr": false,
+    "activityLog": false,
+    "deletePatient": false,
+    "tenStageJourney": false,
+    "printBarcode": false,
+    "showHeartbeatTimer": false,
+    "enableCoupon": false
   }
 }

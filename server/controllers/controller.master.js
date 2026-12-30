@@ -497,7 +497,7 @@ export const updateUser = async (req, res, next) => {
       return res.status(400).json({
         STATUS: 'FAILED',
         StatusCode: '400',
-        Message: 'Please select a valid Access Level from the Master Catalog.',
+        Message: 'Please select a valid Access Level (Super, Office, Branch, Technician, Settings, or Microbiology User).',
       });
     }
     const isBranchRole = effectiveAccess.toLowerCase() === 'branch';
